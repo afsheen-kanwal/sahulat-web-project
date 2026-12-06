@@ -4,10 +4,7 @@ A responsive front-end web app for **Sahulat**, a home-services booking platform
 
 Built for **FemHack 2026 × Sahulat** (Task paper MWAD-B) by **Afsheen Kanwal**.
 
-- **Live link:** _add your GitHub Pages / Netlify / Vercel link here_
-- **Demo video:** _add link here (optional)_
-
----
+- **Live link:** https://afsheen-kanwal.github.io/sahulat-web-project/
 
 ## Features
 
@@ -29,7 +26,6 @@ Built for **FemHack 2026 × Sahulat** (Task paper MWAD-B) by **Afsheen Kanwal**.
 ## Tech stack
 - HTML5, CSS3, JavaScript (ES6, no framework)
 - Bootstrap 5.3 (grid, navbar, modal)
-- Google Fonts: Inter (English) and Noto Naskh Arabic (Urdu)
 - Git & GitHub
 
 ## Design system
@@ -53,19 +49,6 @@ js/script.js          providers, filters, booking form, My Bookings, language, t
 js/translations.js    all English and Urdu text
 data/providers.json   provider dataset supplied in the task pack
 screenshots/          screenshots for mobile, tablet and desktop
-```
-
----
-
-## Screenshots
-
-| Mobile (375px) | Tablet (768px) | Desktop (1280px) |
-|---|---|---|
-| ![Mobile](screenshots/mobile-375.png) | ![Tablet](screenshots/tablet-768.png) | ![Desktop](screenshots/desktop-1280.png) |
-
-_Add your screenshots to the `screenshots/` folder with these file names._
-
----
 
 ## AI tools used
 In line with the event rules, I am declaring the AI tools I used:
