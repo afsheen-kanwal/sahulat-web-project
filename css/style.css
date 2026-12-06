@@ -1,0 +1,1038 @@
+/* =========================================================
+   Sahulat styles - upgraded look, SAME class names
+   Colours follow the Sahulat design system (light mode)
+   ========================================================= */
+
+:root {
+  --sahulat-green: #1E7A3E;
+  --fresh-green: #2E9B4F;
+  --sahulat-blue: #1D5FA8;
+  --ink: #0F2A4A;
+  --mint: #F3F8F4;
+  --white: #FFFFFF;
+  --bg: #FFFFFF;        /* page background */
+  --surface: #FFFFFF;   /* cards, inputs, modal */
+  --body-text: #2B3644;
+  --muted: #5B6878;
+  --border: #DCE5DF;
+
+  --shadow-sm: 0 2px 8px rgba(15, 42, 74, 0.06);
+  --shadow: 0 12px 32px rgba(15, 42, 74, 0.10);
+  --shadow-lg: 0 22px 50px rgba(15, 42, 74, 0.14);
+
+  --radius: 12px;
+  --ease: .22s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--body-text);
+  background: var(--bg);
+  font-family: "Inter", Arial, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+section {
+  scroll-margin-top: 82px;
+}
+
+/* Keyboard focus - visible for everyone */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(29, 95, 168, .45);
+  outline-offset: 2px;
+}
+
+/* ---------- Navbar ---------- */
+.sahulat-nav {
+  background: rgba(255, 255, 255, .88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.brand {
+  color: var(--ink);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.brand span {
+  color: var(--fresh-green);
+}
+
+.navbar .nav-link {
+  color: var(--body-text);
+  font-weight: 600;
+  padding: .6rem .95rem !important;
+  border-radius: 10px;
+  transition: background var(--ease), color var(--ease);
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: var(--sahulat-green);
+  background: #E6F2E9;
+}
+
+.count-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 23px;
+  height: 23px;
+  padding: 0 6px;
+  margin-left: 4px;
+  border-radius: 20px;
+  color: white;
+  background: var(--sahulat-blue);
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+/* ---------- Hero (the one bold part of the page) ---------- */
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  padding: 92px 0 88px;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(46, 155, 79, .14), transparent 42%),
+    radial-gradient(circle at 92% 88%, rgba(29, 95, 168, .13), transparent 45%),
+    linear-gradient(180deg, #F3F8F4 0%, #EAF3EE 100%);
+}
+
+/* soft decorative circle behind the how-it-works card */
+.hero-section::after {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: rgba(29, 95, 168, .07);
+  pointer-events: none;
+}
+
+.hero-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow,
+.section-kicker {
+  display: inline-block;
+  color: var(--sahulat-blue);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  padding: 6px 14px;
+  border: 1px solid #C9DDF0;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, .75);
+}
+
+.hero-section h1 {
+  max-width: 780px;
+  margin: 20px 0 16px;
+  font-size: clamp(2.3rem, 5vw, 3.7rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.hero-copy {
+  max-width: 640px;
+  font-size: 1.12rem;
+  color: var(--muted);
+}
+
+/* search box: one white bar with the button inside */
+.hero-search {
+  display: flex;
+  gap: 10px;
+  max-width: 760px;
+  margin-top: 30px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: box-shadow var(--ease), border-color var(--ease);
+}
+
+.hero-search:focus-within {
+  border-color: var(--fresh-green);
+  box-shadow: 0 0 0 4px rgba(46, 155, 79, .14), var(--shadow);
+}
+
+.hero-search .form-control {
+  min-height: 52px;
+  border: 0;
+  background: transparent;
+  box-shadow: none !important;
+  font-size: 1.02rem;
+}
+
+.hero-search .btn {
+  white-space: nowrap;
+  min-height: 52px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary-sahulat {
+  color: white;
+  background: linear-gradient(180deg, #23904a, var(--sahulat-green));
+  border: 1px solid var(--sahulat-green);
+  padding: .78rem 1.3rem;
+  border-radius: 10px;
+  font-weight: 700;
+  box-shadow: 0 6px 14px rgba(30, 122, 62, .22);
+  transition: transform var(--ease), box-shadow var(--ease), background var(--ease);
+}
+
+.btn-primary-sahulat:hover {
+  color: white;
+  background: #176333;
+  border-color: #176333;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(30, 122, 62, .28);
+}
+
+.btn-primary-sahulat:active {
+  transform: translateY(0);
+}
+
+.btn-blue {
+  color: white;
+  background: linear-gradient(180deg, #2a6dbb, var(--sahulat-blue));
+  border: 1px solid var(--sahulat-blue);
+  padding: .78rem 1.3rem;
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 14px rgba(29, 95, 168, .22);
+  transition: transform var(--ease), box-shadow var(--ease), background var(--ease);
+}
+
+.btn-blue:hover {
+  color: white;
+  background: #174d88;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(29, 95, 168, .28);
+}
+
+.btn-outline-sahulat {
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid #BFCFC5;
+  padding: .72rem 1.05rem;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: transform var(--ease), border-color var(--ease), background var(--ease), color var(--ease);
+}
+
+.btn-outline-sahulat:hover {
+  color: var(--sahulat-green);
+  border-color: var(--sahulat-green);
+  background: var(--mint);
+  transform: translateY(-2px);
+}
+
+/* ---------- Cards: how it works, form, filters ---------- */
+.how-card,
+.form-card,
+.filter-panel {
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.how-card {
+  border-top: 4px solid var(--fresh-green);
+  box-shadow: var(--shadow-lg);
+}
+
+.how-card h2 {
+  margin-bottom: 20px;
+  font-size: 1.35rem;
+}
+
+.how-step {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+/* thin line joining the steps */
+.how-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 34px;
+  bottom: -20px;
+  left: 15px;
+  width: 2px;
+  background: #D5E3F2;
+}
+
+.how-step>span {
+  position: relative;
+  display: grid;
+  flex: 0 0 32px;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: white;
+  background: var(--sahulat-blue);
+  font-weight: 700;
+  box-shadow: 0 0 0 4px #E3EDF8;
+}
+
+.how-step p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: .94rem;
+}
+
+/* ---------- Sections ---------- */
+.section-pad {
+  padding: 78px 0;
+}
+
+.section-soft {
+  background: #F6F9F7;
+  border-top: 1px solid #E8EFEA;
+  border-bottom: 1px solid #E8EFEA;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.section-heading h2 {
+  margin: 6px 0 0;
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+}
+
+.section-heading p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+/* ---------- Category cards ---------- */
+.category-card {
+  position: relative;
+  display: flex;
+  min-height: 172px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  text-align: left;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  border-color: #8CC3A0;
+  box-shadow: var(--shadow);
+}
+
+.category-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  color: var(--sahulat-green);
+  background: #E6F2E9;
+  font-size: 1.6rem;
+  font-weight: 700;
+  transition: background var(--ease), color var(--ease);
+}
+
+.category-card:hover .category-icon {
+  color: white;
+  background: var(--sahulat-green);
+}
+
+.category-card strong {
+  color: var(--ink);
+  font-size: 1.05rem;
+}
+
+.category-card small {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+/* ---------- Filters & form fields ---------- */
+.filter-panel {
+  margin-bottom: 24px;
+  padding: 22px;
+}
+
+.form-label {
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  min-height: 48px;
+  border-color: #CCD8D0;
+  border-radius: 10px;
+  color: var(--body-text);
+  background-color: #FCFDFC;
+  transition: border-color var(--ease), box-shadow var(--ease), background var(--ease);
+}
+
+.form-control:hover,
+.form-select:hover {
+  border-color: #A9BDB0;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--fresh-green);
+  background-color: var(--surface);
+  box-shadow: 0 0 0 .22rem rgba(46, 155, 79, .15);
+}
+
+.message-line {
+  min-height: 25px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* ---------- Provider cards ---------- */
+.provider-card {
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--fresh-green);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
+}
+
+.provider-card:hover {
+  transform: translateY(-4px);
+  border-color: #BBD8C5;
+  border-top-color: var(--sahulat-blue);
+  box-shadow: var(--shadow);
+}
+
+.provider-card .card-body {
+  padding: 22px;
+}
+
+.provider-card h3 {
+  margin-bottom: 4px;
+  font-size: 1.14rem;
+}
+
+.provider-service {
+  color: var(--sahulat-green);
+  font-weight: 600;
+}
+
+.provider-meta {
+  margin: 14px 0;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.verified {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  color: #176333;
+  background: #E3F4E8;
+  border: 1px solid #BFE3CB;
+  font-size: .75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rating {
+  color: #9A6500;
+  font-weight: 700;
+}
+
+.price {
+  color: var(--ink);
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.card-actions .btn {
+  flex: 1;
+}
+
+/* ---------- Booking form ---------- */
+.form-card {
+  max-width: 900px;
+}
+
+.selected-notice {
+  margin-bottom: 22px;
+  padding: 13px 16px;
+  border-left: 4px solid var(--sahulat-blue);
+  border-radius: 8px;
+  color: var(--ink);
+  background: #EEF4FB;
+  font-size: .92rem;
+}
+
+.field-error {
+  min-height: 19px;
+  margin-top: 4px;
+  color: #B42318;
+  font-size: .8rem;
+  font-weight: 500;
+}
+
+.field-invalid {
+  border-color: #B42318 !important;
+  background-color: #FFF8F7 !important;
+}
+
+/* ---------- My Bookings ---------- */
+.booking-card {
+  height: 100%;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--sahulat-blue);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--ease), transform var(--ease);
+}
+
+.booking-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.booking-card h3 {
+  font-size: 1.05rem;
+}
+
+.booking-detail {
+  margin: 6px 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.booking-detail strong {
+  color: var(--ink);
+}
+
+.status-chip {
+  display: inline-block;
+  height: fit-content;
+  padding: 4px 11px;
+  border-radius: 30px;
+  color: #825B00;
+  background: #FFF3CD;
+  border: 1px solid #F3DE9B;
+  font-size: .76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* extra chip colours - ready for when you add the other statuses in JS */
+.status-chip.confirmed {
+  color: #0F5C8E;
+  background: #E1F0FB;
+  border-color: #B4D8F0;
+}
+
+.status-chip.completed {
+  color: #176333;
+  background: #E3F4E8;
+  border-color: #BFE3CB;
+}
+
+.status-chip.cancelled {
+  color: #9B2B20;
+  background: #FDE8E6;
+  border-color: #F4C2BD;
+}
+
+.bookings-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.bookings-toolbar .form-select {
+  width: 100%;
+  max-width: 240px;
+}
+
+.booking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+
+.booking-actions .btn {
+  padding: .45rem .95rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.empty-state {
+  padding: 34px;
+  border: 2px dashed #C8D6CD;
+  border-radius: 14px;
+  color: var(--muted);
+  background: var(--surface);
+  text-align: center;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding: 36px 0;
+  color: #DCE7E0;
+  background: linear-gradient(180deg, #0F2A4A, #0B2038);
+  border-top: 4px solid var(--fresh-green);
+}
+
+.site-footer p {
+  color: #C9D8E4;
+  font-size: .88rem;
+}
+
+.footer-brand {
+  color: white;
+}
+
+/* ---------- Modal ---------- */
+.modal-content {
+  border: 0;
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-header,
+.modal-footer {
+  border-color: var(--border);
+}
+
+.modal-body p {
+  margin-bottom: .6rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991.98px) {
+  .hero-section {
+    padding: 70px 0;
+  }
+
+  .how-card {
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero-section {
+    padding: 52px 0;
+  }
+
+  .hero-search {
+    flex-direction: column;
+    padding: 10px;
+  }
+
+  .hero-search .btn {
+    min-height: 48px;
+  }
+
+  .section-pad {
+    padding: 52px 0;
+  }
+
+  .how-card,
+  .form-card {
+    padding: 22px;
+  }
+
+  .filter-panel {
+    padding: 16px;
+  }
+
+  .category-card {
+    min-height: 150px;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-section h1 {
+    font-size: 2.15rem;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .card-actions .btn {
+    flex-basis: 100%;
+  }
+}
+
+/* respect people who turn animations off */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================
+   Language button and Urdu (right-to-left) support
+   ========================================================= */
+.lang-toggle {
+  padding: .4rem 1rem;
+  font-weight: 700;
+}
+
+/* keep the logo "Sahulat." in the correct order in both languages */
+.brand {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Urdu font and spacing */
+html[lang="ur"] body {
+  font-family: "Noto Naskh Arabic", "Inter", Arial, sans-serif;
+  line-height: 1.95;
+}
+
+/* negative letter-spacing breaks joined Urdu letters, so remove it */
+html[lang="ur"] h1,
+html[lang="ur"] h2,
+html[lang="ur"] h3,
+html[lang="ur"] h4,
+html[lang="ur"] .brand {
+  letter-spacing: 0;
+}
+
+html[lang="ur"] .hero-section h1 {
+  line-height: 1.55;
+}
+
+html[lang="ur"] .eyebrow,
+html[lang="ur"] .section-kicker {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: .95rem;
+}
+
+/* mirror the parts of the design that use left / right */
+html[dir="rtl"] .category-card {
+  text-align: right;
+}
+
+html[dir="rtl"] .how-step:not(:last-child)::before {
+  left: auto;
+  right: 15px;
+}
+
+html[dir="rtl"] .hero-section::after {
+  right: auto;
+  left: -120px;
+}
+
+html[dir="rtl"] .count-badge {
+  margin-left: 0;
+  margin-right: 4px;
+}
+
+html[dir="rtl"] .booking-card {
+  border-left: 1px solid var(--border);
+  border-right: 4px solid var(--sahulat-blue);
+}
+
+html[dir="rtl"] .selected-notice {
+  border-left: 0;
+  border-right: 4px solid var(--sahulat-blue);
+}
+
+/* =========================================================
+   Dark theme  (html gets data-theme="dark" from JavaScript)
+   Colours are changed through the CSS variables first,
+   then the few places that used fixed colours are fixed below.
+   ========================================================= */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #E8EEF6;            /* headings become light */
+  --mint: #172A25;
+  --bg: #0D1520;
+  --surface: #15212F;
+  --body-text: #CBD5E1;
+  --muted: #9AA9BA;
+  --border: #2A3B4F;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, .35);
+  --shadow: 0 12px 32px rgba(0, 0, 0, .40);
+  --shadow-lg: 0 22px 50px rgba(0, 0, 0, .50);
+}
+
+/* navbar */
+html[data-theme="dark"] .sahulat-nav {
+  background: rgba(13, 21, 32, .88);
+}
+
+html[data-theme="dark"] .navbar .nav-link:hover,
+html[data-theme="dark"] .navbar .nav-link.active {
+  color: #7FD39A;
+  background: rgba(46, 155, 79, .18);
+}
+
+html[data-theme="dark"] .navbar-toggler {
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* hero */
+html[data-theme="dark"] .hero-section {
+  background:
+    radial-gradient(circle at 8% 12%, rgba(46, 155, 79, .18), transparent 42%),
+    radial-gradient(circle at 92% 88%, rgba(29, 95, 168, .22), transparent 45%),
+    linear-gradient(180deg, #0D1520 0%, #112030 100%);
+}
+
+html[data-theme="dark"] .eyebrow {
+  color: #8DBBEF;
+  border-color: #2B4766;
+  background: rgba(21, 33, 47, .85);
+}
+
+html[data-theme="dark"] .section-kicker {
+  color: #8DBBEF;
+}
+
+html[data-theme="dark"] .hero-copy {
+  color: var(--muted);
+}
+
+/* buttons */
+html[data-theme="dark"] .btn-outline-sahulat {
+  border-color: #3A4F66;
+}
+
+html[data-theme="dark"] .btn-outline-sahulat:hover {
+  color: #7FD39A;
+  border-color: #7FD39A;
+}
+
+/* how-it-works */
+html[data-theme="dark"] .how-step:not(:last-child)::before {
+  background: #2B4766;
+}
+
+html[data-theme="dark"] .how-step>span {
+  box-shadow: 0 0 0 4px #1B3350;
+}
+
+/* sections */
+html[data-theme="dark"] .section-soft {
+  background: #101B28;
+  border-color: #1E2E40;
+}
+
+/* category cards */
+html[data-theme="dark"] .category-card:hover {
+  border-color: #3E8B58;
+}
+
+html[data-theme="dark"] .category-icon {
+  color: #7FD39A;
+  background: rgba(46, 155, 79, .18);
+}
+
+html[data-theme="dark"] .category-card:hover .category-icon {
+  color: white;
+  background: var(--sahulat-green);
+}
+
+/* form fields */
+html[data-theme="dark"] .form-control,
+html[data-theme="dark"] .form-select {
+  color: var(--body-text);
+  background-color: #0F1A26;
+  border-color: #33465C;
+}
+
+html[data-theme="dark"] .form-control:hover,
+html[data-theme="dark"] .form-select:hover {
+  border-color: #4A6078;
+}
+
+html[data-theme="dark"] .form-control:focus,
+html[data-theme="dark"] .form-select:focus {
+  background-color: var(--surface);
+  border-color: var(--fresh-green);
+}
+
+html[data-theme="dark"] .form-control::placeholder {
+  color: #6F8095;
+}
+
+html[data-theme="dark"] .hero-search .form-control {
+  background: transparent;
+}
+
+html[data-theme="dark"] .field-error {
+  color: #FF9A92;
+}
+
+html[data-theme="dark"] .field-invalid {
+  border-color: #FF8A80 !important;
+  background-color: #2A1719 !important;
+}
+
+html[data-theme="dark"] .selected-notice {
+  background: rgba(29, 95, 168, .18);
+}
+
+/* provider cards */
+html[data-theme="dark"] .provider-card:hover {
+  border-color: #3A5B73;
+}
+
+html[data-theme="dark"] .provider-service {
+  color: #7FD39A;
+}
+
+html[data-theme="dark"] .verified {
+  color: #7FD39A;
+  background: rgba(46, 155, 79, .16);
+  border-color: rgba(46, 155, 79, .35);
+}
+
+html[data-theme="dark"] .rating {
+  color: #F0B75A;
+}
+
+/* booking cards and status chips */
+html[data-theme="dark"] .status-chip {
+  color: #F5D27A;
+  background: rgba(240, 183, 90, .14);
+  border-color: rgba(240, 183, 90, .35);
+}
+
+html[data-theme="dark"] .status-chip.confirmed {
+  color: #8DC7F2;
+  background: rgba(29, 95, 168, .22);
+  border-color: rgba(141, 199, 242, .35);
+}
+
+html[data-theme="dark"] .status-chip.completed {
+  color: #7FD39A;
+  background: rgba(46, 155, 79, .16);
+  border-color: rgba(46, 155, 79, .35);
+}
+
+html[data-theme="dark"] .status-chip.cancelled {
+  color: #FF9A92;
+  background: rgba(220, 70, 60, .16);
+  border-color: rgba(255, 154, 146, .35);
+}
+
+html[data-theme="dark"] .empty-state {
+  border-color: #33465C;
+}
+
+/* modal */
+html[data-theme="dark"] .modal-content {
+  color: var(--body-text);
+  background: var(--surface);
+}
+
+/* theme button next to the language button */
+.theme-toggle {
+  white-space: nowrap;
+}
+
+/* "See more" button under the provider cards */
+.see-more-box {
+  margin-top: 32px;
+  text-align: center;
+}
+
+.see-more-box .message-line {
+  min-height: 0;
+  margin-bottom: 12px;
+}
+
+.see-more-box .btn {
+  min-width: 190px;
+}

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Find and book trusted everyday services with Sahulat.">
+  <title>Sahulat | Everyday Services Made Simple</title>
+  <script>
+    // Apply the saved theme before the page is drawn (stops a white flash in dark mode).
+    try {
+      if (localStorage.getItem("sahulatTheme") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        document.documentElement.setAttribute("data-bs-theme", "dark");
+      }
+    } catch (error) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link id="bootstrapCss" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top sahulat-nav">
+    <div class="container">
+      <a class="navbar-brand brand" href="#home">Sahulat<span>.</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-lg-5 me-auto">
+          <li class="nav-item"><a class="nav-link active" href="#home" data-i18n="nav_home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#providers" data-i18n="nav_providers">Providers</a></li>
+          <li class="nav-item"><a class="nav-link" href="#booking" data-i18n="nav_book">Book Now</a></li>
+          <li class="nav-item"><a class="nav-link" href="#my-bookings"><span data-i18n="nav_bookings">My Bookings</span> <span id="bookingCount" class="count-badge">0</span></a></li>
+        </ul>
+        <button id="themeToggle" type="button" class="btn btn-outline-sahulat lang-toggle theme-toggle me-lg-2 mt-2 mt-lg-0">🌙 Dark</button>
+        <button id="langToggle" type="button" class="btn btn-outline-sahulat lang-toggle me-lg-3 my-2 my-lg-0" data-i18n="lang_button">اردو</button>
+        <span class="small text-muted" data-i18n="nav_tagline">Everyday services, made easier</span>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="home" class="hero-section">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <span class="eyebrow" data-i18n="hero_eyebrow">Everyday Services Made Simple</span>
+            <h1 data-i18n="hero_title">One App for Everyday Services</h1>
+            <p class="hero-copy" data-i18n="hero_copy">Discover local service providers, compare prices, and book everyday services with ease.</p>
+            <form id="heroSearchForm" class="hero-search">
+              <label class="visually-hidden" for="heroSearch" data-i18n="hero_search_label">Search services</label>
+              <input id="heroSearch" type="search" class="form-control" placeholder="Search plumbing, cleaning, tutor..." data-i18n-placeholder="hero_search_placeholder">
+              <button class="btn btn-primary-sahulat" type="submit" data-i18n="hero_find">Find Services</button>
+            </form>
+            <div class="hero-actions">
+              <a href="#providers" class="btn btn-blue" data-i18n="hero_browse">Browse Providers</a>
+              <a href="#my-bookings" class="btn btn-outline-sahulat" data-i18n="hero_view_bookings">View My Bookings</a>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="how-card">
+              <h2 data-i18n="how_title">How Sahulat Works</h2>
+              <div class="how-step"><span>1</span><div><strong data-i18n="how_1_title">Choose a Category or Search</strong><p data-i18n="how_1_text">Find services available in your area.</p></div></div>
+              <div class="how-step"><span>2</span><div><strong data-i18n="how_2_title">Review Provider Details</strong><p data-i18n="how_2_text">Compare experience, ratings and PKR prices.</p></div></div>
+              <div class="how-step"><span>3</span><div><strong data-i18n="how_3_title">Book &amp; Track Locally</strong><p data-i18n="how_3_text">Save and view your bookings in My Bookings.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="categories">
+      <div class="container">
+        <div class="section-heading"><div><span class="section-kicker" data-i18n="cat_kicker">Explore</span><h2 data-i18n="cat_title">Explore Service Categories</h2></div></div>
+        <div class="row g-3">
+          <div class="col-6 col-lg-3"><button class="category-card w-100" data-category="Home Services"><span class="category-icon">⌂</span><strong data-i18n="cat_home">Home Services</strong><small data-i18n="cat_home_text">Cleaning, repairs &amp; more</small></button></div>
+          <div class="col-6 col-lg-3"><button class="category-card w-100" data-category="Health"><span class="category-icon">＋</span><strong data-i18n="cat_health">Health</strong><small data-i18n="cat_health_text">Everyday health services</small></button></div>
+          <div class="col-6 col-lg-3"><button class="category-card w-100" data-category="Bills & Top-ups"><span class="category-icon">▤</span><strong data-i18n="cat_bills">Bills &amp; Top-ups</strong><small data-i18n="cat_bills_text">Bill payment services</small></button></div>
+          <div class="col-6 col-lg-3"><button class="category-card w-100" data-category="Education"><span class="category-icon">▣</span><strong data-i18n="cat_education">Education</strong><small data-i18n="cat_education_text">Learning &amp; tutoring</small></button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="providers" class="section-pad section-soft">
+      <div class="container">
+        <div class="section-heading"><div><span class="section-kicker" data-i18n="prov_kicker">Find local help</span><h2 data-i18n="prov_title">Service Providers</h2><p data-i18n="prov_text">Explore providers from the supplied Sahulat dataset.</p></div></div>
+        <div class="filter-panel">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-5"><label class="form-label" for="providerSearch" data-i18n="filter_search">Search provider or service</label><input id="providerSearch" class="form-control" type="search" placeholder="e.g. cleaning, tutor" data-i18n-placeholder="filter_search_placeholder"></div>
+            <div class="col-md-3"><label class="form-label" for="categoryFilter" data-i18n="filter_category">Category</label><select id="categoryFilter" class="form-select"><option value="" data-i18n="filter_all_categories">All categories</option><option value="Home Services" data-i18n="cat_home">Home Services</option><option value="Health" data-i18n="cat_health">Health</option><option value="Bills & Top-ups" data-i18n="cat_bills">Bills &amp; Top-ups</option><option value="Education" data-i18n="cat_education">Education</option></select></div>
+            <div class="col-md-3"><label class="form-label" for="areaFilter" data-i18n="filter_area">Area</label><select id="areaFilter" class="form-select"><option value="" data-i18n="filter_all_areas">All areas</option></select></div>
+            <div class="col-md-1 d-grid"><button id="clearFilters" class="btn btn-outline-sahulat" type="button" aria-label="Clear filters" data-i18n="filter_clear">Clear</button></div>
+          </div>
+        </div>
+        <p id="providerMessage" class="message-line" role="status">Loading providers...</p>
+        <div id="providerList" class="row g-4"></div>
+        <div id="seeMoreBox" class="see-more-box d-none">
+          <p id="seeMoreInfo" class="message-line"></p>
+          <button id="seeMoreButton" class="btn btn-primary-sahulat" type="button" data-i18n="see_more">See more</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking" class="section-pad">
+      <div class="container">
+        <div class="section-heading"><div><span class="section-kicker" data-i18n="book_kicker">Schedule a service</span><h2 data-i18n="book_title">Book a Provider</h2><p data-i18n="book_text">Complete the form to save a booking in this browser.</p></div></div>
+        <div class="form-card">
+          <div id="selectedProviderNotice" class="selected-notice">No provider selected yet. Choose a provider and click Book Now, or select one below.</div>
+          <form id="bookingForm" novalidate>
+            <input type="hidden" id="selectedProviderId">
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label" for="customerName" data-i18n="form_name">Full name *</label><input class="form-control" id="customerName" type="text" required><div class="field-error" id="customerNameError"></div></div>
+              <div class="col-md-6"><label class="form-label" for="customerPhone" data-i18n="form_phone">Phone number (optional)</label><input class="form-control" id="customerPhone" type="tel" placeholder="03XXXXXXXXX"><div class="field-error" id="customerPhoneError"></div></div>
+              <div class="col-md-6"><label class="form-label" for="bookingProvider" data-i18n="form_provider">Provider *</label><select class="form-select" id="bookingProvider" required><option value="" data-i18n="form_select_provider">Select a provider</option></select><div class="field-error" id="bookingProviderError"></div></div>
+              <div class="col-md-6"><label class="form-label" for="bookingArea" data-i18n="form_area">Area *</label><input class="form-control" id="bookingArea" type="text" placeholder="e.g. Gulshan-e-Iqbal" data-i18n-placeholder="form_area_placeholder" required><div class="field-error" id="bookingAreaError"></div></div>
+              <div class="col-md-6"><label class="form-label" for="bookingDate" data-i18n="form_date">Booking date *</label><input class="form-control" id="bookingDate" type="date" required><div class="field-error" id="bookingDateError"></div></div>
+              <div class="col-md-6"><label class="form-label" for="bookingTime" data-i18n="form_time">Time slot *</label><select class="form-select" id="bookingTime" required><option value="" data-i18n="form_select_time">Select time</option><option>09:00 AM - 11:00 AM</option><option>11:00 AM - 01:00 PM</option><option>01:00 PM - 03:00 PM</option><option>03:00 PM - 05:00 PM</option><option>05:00 PM - 07:00 PM</option></select><div class="field-error" id="bookingTimeError"></div></div>
+              <div class="col-12"><label class="form-label" for="bookingNotes" data-i18n="form_notes">Additional notes</label><textarea class="form-control" id="bookingNotes" rows="3" placeholder="Any extra information (optional)" data-i18n-placeholder="form_notes_placeholder"></textarea></div>
+              <div class="col-12"><button class="btn btn-primary-sahulat" type="submit" data-i18n="form_submit">Confirm Booking</button><span id="bookingFeedback" class="ms-3" role="status"></span></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="my-bookings" class="section-pad section-soft">
+      <div class="container">
+        <div class="section-heading"><div><span class="section-kicker" data-i18n="mb_kicker">Your activity</span><h2 data-i18n="mb_title">My Bookings</h2><p data-i18n="mb_text">Bookings are saved only in this browser using localStorage.</p></div></div>
+        <div class="bookings-toolbar">
+          <label class="form-label mb-0" for="bookingStatusFilter" data-i18n="mb_filter">Filter by status</label>
+          <select id="bookingStatusFilter" class="form-select">
+            <option value="" data-i18n="mb_all">All bookings</option>
+            <option value="Pending" data-i18n="status_Pending">Pending</option>
+            <option value="Confirmed" data-i18n="status_Confirmed">Confirmed</option>
+            <option value="Completed" data-i18n="status_Completed">Completed</option>
+            <option value="Cancelled" data-i18n="status_Cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div id="myBookingsList" class="row g-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <div><a class="brand footer-brand" href="#home">Sahulat<span>.</span></a><p class="mb-0" data-i18n="footer_tagline">One app for everyday services.</p></div>
+      <p class="mb-0" data-i18n="footer_note">Frontend demonstration · No online payments or backend booking.</p>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="providerModal" tabindex="-1" aria-labelledby="providerModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title fs-5" id="providerModalTitle">Provider profile</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body" id="providerModalBody"></div>
+      <div class="modal-footer"><button type="button" class="btn btn-primary-sahulat" id="modalBookButton" data-i18n="book_now">Book Now</button></div>
+    </div></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
